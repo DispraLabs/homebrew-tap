@@ -5,20 +5,20 @@
 class Dcloud < Formula
   desc "Dispra Cloud CLI"
   homepage "https://docs.dispralabs.com"
-  version "0.1.0"
+  version "0.2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/PrethmHQ/dispra-cli/releases/download/v0.1.0/dcloud_darwin_amd64.tar.gz"
-      sha256 "af5fac653d4934eba713ed2e2d6f217a19c1d360725e177d3efb4700f48c1c48"
+      url "https://github.com/PrethmHQ/dispra-cli/releases/download/v0.2.0/dcloud_darwin_amd64.tar.gz"
+      sha256 "c9bde0a3dd82594e943c57fa7b2407f976fcde411f0724c08cf729ff5e246902"
 
       define_method(:install) do
         bin.install "dcloud"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/PrethmHQ/dispra-cli/releases/download/v0.1.0/dcloud_darwin_arm64.tar.gz"
-      sha256 "130b94e9312d3fb14f2f48f04a7bd1e9459683f9529f1d21a1b78f9239b32941"
+      url "https://github.com/PrethmHQ/dispra-cli/releases/download/v0.2.0/dcloud_darwin_arm64.tar.gz"
+      sha256 "02d344520f0a5ee19a3e070708850901560e45533b040795e3575f75ad30ddfb"
 
       define_method(:install) do
         bin.install "dcloud"
@@ -28,15 +28,15 @@ class Dcloud < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/PrethmHQ/dispra-cli/releases/download/v0.1.0/dcloud_linux_amd64.tar.gz"
-      sha256 "23b40f9348676791178a70945e88704a86ecc93e7b879d371a88cfc3c6d66f49"
+      url "https://github.com/PrethmHQ/dispra-cli/releases/download/v0.2.0/dcloud_linux_amd64.tar.gz"
+      sha256 "1404d253426d4a0afb816dbe44878e601c4c4f69a9a5bac5d08e26f8503ca441"
       define_method(:install) do
         bin.install "dcloud"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/PrethmHQ/dispra-cli/releases/download/v0.1.0/dcloud_linux_arm64.tar.gz"
-      sha256 "30e15a60332ebb480fe099efd1c83dd8224c7ccd5a372046353a7235440edd78"
+      url "https://github.com/PrethmHQ/dispra-cli/releases/download/v0.2.0/dcloud_linux_arm64.tar.gz"
+      sha256 "a6b2896452572eb12dfb6957c95bfd013f0d70f451008aca46e464bf7c80a629"
       define_method(:install) do
         bin.install "dcloud"
       end
