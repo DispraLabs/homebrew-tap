@@ -1,0 +1,46 @@
+# Copies each formula from its project's latest GitHub release (the release attaches it) and commits it when it changed.
+# Runs every 30 minutes, or by hand: gh workflow run sync -R PrethmHQ/homebrew-tap
+name: sync
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: dcloud
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          if ! gh release download -R PrethmHQ/dispra-cli --pattern dcloud.rb --dir "$tmp"; then
+            echo "no dcloud release with a formula yet"; exit 0
+          fi
+          # Only a formula for dispra-cli's own release files is taken.
+          grep -q '^class Dcloud < Formula' "$tmp/dcloud.rb"
+          if grep -o 'url "[^"]*"' "$tmp/dcloud.rb" | grep -v '^url "https://github.com/PrethmHQ/dispra-cli/releases/download/'; then
+            echo "dcloud.rb points somewhere unexpected"; exit 1
+          fi
+          mkdir -p Formula
+          if cmp -s "$tmp/dcloud.rb" Formula/dcloud.rb; then
+            echo "dcloud is up to date"; exit 0
+          fi
+          cp "$tmp/dcloud.rb" Formula/dcloud.rb
+          v="$(sed -n 's/^  version "\(.*\)"/\1/p' Formula/dcloud.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/dcloud.rb
+          git commit -m "dcloud $v"
+          git push
