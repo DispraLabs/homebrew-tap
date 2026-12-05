@@ -1,4 +1,4 @@
-# Copies each formula from its project's latest GitHub release (the release attaches it) and commits it when it changed.
+# Copies each formula from its project's latest GitHub release (the release attaches it) and commits it when it changed. When it commits, it runs the test workflow on the new formula.
 # Runs every 30 minutes, or by hand: gh workflow run sync -R PrethmHQ/homebrew-tap
 name: sync
 
@@ -17,9 +17,12 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.dcloud.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - name: dcloud
+        id: dcloud
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -44,3 +47,10 @@ jobs:
           git add Formula/dcloud.rb
           git commit -m "dcloud $v"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  # A push made with GITHUB_TOKEN doesn't start other workflows, so test the new formula from here.
+  test:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/test.yml

@@ -1,0 +1,48 @@
+# Installs each formula from the tap the way users do, then runs its test.
+# Runs on pushes to Formula/, after sync commits a new formula (sync calls it), or by hand:
+#   gh workflow run test -R PrethmHQ/homebrew-tap
+name: test
+
+on:
+  push:
+    branches: [main]
+    paths: ["Formula/**", ".github/workflows/test.yml"]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  dcloud:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - name: Put brew on PATH
+        run: |
+          if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+            echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+            echo "/home/linuxbrew/.linuxbrew/sbin" >> "$GITHUB_PATH"
+          fi
+      - name: Install
+        run: |
+          set -eux
+          brew --version
+          brew tap prethmhq/tap
+          brew install prethmhq/tap/dcloud
+      - name: brew test
+        run: brew test prethmhq/tap/dcloud
+      - name: dcloud --version
+        run: |
+          set -eux
+          out="$(dcloud --version)"
+          echo "$out"
+          want="dcloud $(brew info --json=v2 prethmhq/tap/dcloud | jq -r '.formulae[0].versions.stable')"
+          [ "$out" = "$want" ]
