@@ -1,6 +1,6 @@
 # Installs each formula from the tap the way users do, then runs its test.
 # Runs on pushes to Formula/, after sync commits a new formula (sync calls it), or by hand:
-#   gh workflow run test -R PrethmHQ/homebrew-tap
+#   gh workflow run test -R DispraLabs/homebrew-tap
 name: test
 
 on:
@@ -35,14 +35,14 @@ jobs:
         run: |
           set -eux
           brew --version
-          brew tap prethmhq/tap
-          brew install prethmhq/tap/dcloud
+          brew tap dispralabs/tap
+          brew install dispralabs/tap/dcloud
       - name: brew test
-        run: brew test prethmhq/tap/dcloud
+        run: brew test dispralabs/tap/dcloud
       - name: dcloud --version
         run: |
           set -eux
           out="$(dcloud --version)"
           echo "$out"
-          want="dcloud $(brew info --json=v2 prethmhq/tap/dcloud | jq -r '.formulae[0].versions.stable')"
+          want="dcloud $(brew info --json=v2 dispralabs/tap/dcloud | jq -r '.formulae[0].versions.stable')"
           [ "$out" = "$want" ]

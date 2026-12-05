@@ -1,5 +1,5 @@
 # Copies each formula from its project's latest GitHub release (the release attaches it) and commits it when it changed. When it commits, it runs the test workflow on the new formula.
-# Runs every 30 minutes, or by hand: gh workflow run sync -R PrethmHQ/homebrew-tap
+# Runs every 30 minutes, or by hand: gh workflow run sync -R DispraLabs/homebrew-tap
 name: sync
 
 on:
@@ -28,12 +28,12 @@ jobs:
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
-          if ! gh release download -R PrethmHQ/dispra-cli --pattern dcloud.rb --dir "$tmp"; then
+          if ! gh release download -R DispraLabs/dispra-cli --pattern dcloud.rb --dir "$tmp"; then
             echo "no dcloud release with a formula yet"; exit 0
           fi
           # Only a formula for dispra-cli's own release files is taken.
           grep -q '^class Dcloud < Formula' "$tmp/dcloud.rb"
-          if grep -o 'url "[^"]*"' "$tmp/dcloud.rb" | grep -v '^url "https://github.com/PrethmHQ/dispra-cli/releases/download/'; then
+          if grep -o 'url "[^"]*"' "$tmp/dcloud.rb" | grep -v '^url "https://github.com/DispraLabs/dispra-cli/releases/download/'; then
             echo "dcloud.rb points somewhere unexpected"; exit 1
           fi
           mkdir -p Formula
