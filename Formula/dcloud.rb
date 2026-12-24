@@ -5,21 +5,21 @@
 class Dcloud < Formula
   desc "Dispra Cloud CLI"
   homepage "https://docs.dispralabs.com"
-  version "0.20.0"
+  version "0.21.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/DispraLabs/dispra-cli/releases/download/v0.20.0/dcloud_darwin_amd64.tar.gz"
-      sha256 "e1750b700e86dd71aad8c96c7a585bc296c29c92c7152af79f52bc67a5ee3a1a"
+      url "https://github.com/DispraLabs/dispra-cli/releases/download/v0.21.0/dcloud_darwin_amd64.tar.gz"
+      sha256 "d80c8288face390d4d2e04375672461a2698800b0e7d19a52801c10b3fcb2533"
 
       define_method(:install) do
         bin.install "dcloud"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/DispraLabs/dispra-cli/releases/download/v0.20.0/dcloud_darwin_arm64.tar.gz"
-      sha256 "76cc5abd5d8b1fa6a2c6628b9164dd54fedfa8f558df5399c0760f32e642f6a0"
+      url "https://github.com/DispraLabs/dispra-cli/releases/download/v0.21.0/dcloud_darwin_arm64.tar.gz"
+      sha256 "deb52208e035d2c5443f49f867bab38bcf562af9065aef1cffced917fd12af79"
 
       define_method(:install) do
         bin.install "dcloud"
@@ -29,15 +29,15 @@ class Dcloud < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/DispraLabs/dispra-cli/releases/download/v0.20.0/dcloud_linux_amd64.tar.gz"
-      sha256 "ec251a5c6b9c823d52f80cd692b6405e0ab4927888cceae30d4d646aa42387e6"
+      url "https://github.com/DispraLabs/dispra-cli/releases/download/v0.21.0/dcloud_linux_amd64.tar.gz"
+      sha256 "d113e4467a63a6ace6096d0b8dd2956ffdd6d41da1341bfc6ea768f71fced4d3"
       define_method(:install) do
         bin.install "dcloud"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/DispraLabs/dispra-cli/releases/download/v0.20.0/dcloud_linux_arm64.tar.gz"
-      sha256 "44b8222bb2df9051233b133265363aed1c8f30750bfc6e238c41290aa3575871"
+      url "https://github.com/DispraLabs/dispra-cli/releases/download/v0.21.0/dcloud_linux_arm64.tar.gz"
+      sha256 "6cc0afde35438c2a3ae49ae11a2135d0038231eade39355dea1ecc7318f101bb"
       define_method(:install) do
         bin.install "dcloud"
       end
