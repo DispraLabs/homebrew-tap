@@ -11,7 +11,7 @@ class Dcloud < Formula
   on_macos do
     if Hardware::CPU.intel?
       url "https://github.com/DispraLabs/dispra-cli/releases/download/v1.0.0/dcloud_darwin_amd64.tar.gz"
-      sha256 "f3e7d7e68f44c12289142ffe4e66494b3661f9b908f2a7020be8a821c898aba5"
+      sha256 "66a5dff13e48a5609a0a01dcd9fdceeef3ac4d1c39a39c4809baf9ff4e9fb0a8"
 
       define_method(:install) do
         bin.install "dcloud"
@@ -19,7 +19,7 @@ class Dcloud < Formula
     end
     if Hardware::CPU.arm?
       url "https://github.com/DispraLabs/dispra-cli/releases/download/v1.0.0/dcloud_darwin_arm64.tar.gz"
-      sha256 "5604444ea982dda166db40a128e49c3ed90ed6b6e965a7b348a28284de37abe7"
+      sha256 "b652b08a305f4d5f14c11ba4dd7753b237dc11d20e3caac7793bb81040d65e73"
 
       define_method(:install) do
         bin.install "dcloud"
@@ -30,14 +30,14 @@ class Dcloud < Formula
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
       url "https://github.com/DispraLabs/dispra-cli/releases/download/v1.0.0/dcloud_linux_amd64.tar.gz"
-      sha256 "c6470c6b66ff340000d11e7fe1706cd1c34bcd20eb4f4f0ac60b060ff9786048"
+      sha256 "b64f6038bf99c0181cd6c46042f5234c1eb5c29bc9aad3c773311da6eff72d45"
       define_method(:install) do
         bin.install "dcloud"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
       url "https://github.com/DispraLabs/dispra-cli/releases/download/v1.0.0/dcloud_linux_arm64.tar.gz"
-      sha256 "1dcb4b300ee7b3f5dd9197ad3cb9644312ca413dbfca8009776438548d298357"
+      sha256 "b1aa0e33d963e9b59d88ca01b8c4f9d38700e44884892d8e0f2271ef8e9b2c48"
       define_method(:install) do
         bin.install "dcloud"
       end
